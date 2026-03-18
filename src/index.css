@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ClynicFlex Design System - Medical Appointment Scheduling */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Background colors */
+    --background: 210 40% 98%;
+    --foreground: 215 25% 20%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 20%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 20%;
+
+    /* Primary - Cyan/Blue medical theme */
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 199 89% 42%;
+    --primary-light: 199 89% 94%;
+
+    /* Secondary */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 25% 25%;
+
+    /* Muted */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent */
+    --accent: 199 89% 94%;
+    --accent-foreground: 199 89% 35%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 89% 94%;
+    --sidebar-accent-foreground: 199 89% 35%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 199 89% 48%;
+
+    /* Custom gradient tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(199 89% 58%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 20% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 20% / 0.1), 0 2px 4px -2px hsl(215 25% 20% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 20% / 0.1), 0 4px 6px -4px hsl(215 25% 20% / 0.1);
+    --shadow-card: 0 2px 8px -2px hsl(199 89% 48% / 0.1), 0 4px 16px -4px hsl(215 25% 20% / 0.08);
+    --shadow-button: 0 4px 14px 0 hsl(199 89% 48% / 0.35);
+  }
+
+  .dark {
+    --background: 215 25% 10%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 25% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 25% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 199 89% 58%;
+    --primary-light: 199 89% 20%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 199 50% 20%;
+    --accent-foreground: 199 89% 70%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 199 89% 52%;
+
+    --sidebar-background: 215 25% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 50% 20%;
+    --sidebar-accent-foreground: 199 89% 70%;
+    --sidebar-border: 215 25% 22%;
+    --sidebar-ring: 199 89% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  /* Medical icon badge */
+  .medical-icon-badge {
+    @apply flex items-center justify-center w-12 h-12 rounded-xl bg-primary text-primary-foreground;
+  }
+
+  .medical-icon-badge-lg {
+    @apply flex items-center justify-center w-16 h-16 rounded-2xl bg-primary text-primary-foreground;
+  }
+
+  /* Card variants */
+  .card-medical {
+    @apply bg-card rounded-xl border border-border p-6;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-medical-hover {
+    @apply card-medical transition-all duration-300;
+  }
+
+  .card-medical-hover:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  /* Feature card */
+  .feature-card {
+    @apply bg-card rounded-xl border border-border p-6 transition-all duration-300;
+  }
+
+  .feature-card:hover {
+    @apply border-primary/30 bg-accent/30;
+  }
+
+  /* Badge specialty */
+  .badge-specialty {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary;
+  }
+
+  /* Status badges */
+  .badge-scheduled {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary;
+  }
+
+  .badge-completed {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-success/10 text-success;
+  }
+
+  .badge-cancelled {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-destructive/10 text-destructive;
+  }
+
+  /* Input with icon */
+  .input-with-icon {
+    @apply relative;
+  }
+
+  .input-with-icon .input-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground;
+  }
+
+  .input-with-icon input {
+    @apply pl-10;
+  }
+
+  /* Calendar day states */
+  .calendar-day-available {
+    @apply bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground cursor-pointer;
+  }
+
+  .calendar-day-unavailable {
+    @apply bg-muted text-muted-foreground cursor-not-allowed opacity-50;
+  }
+
+  .calendar-day-selected {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  /* Auth layout */
+  .auth-container {
+    @apply min-h-screen flex flex-col lg:flex-row;
+  }
+
+  .auth-left {
+    @apply flex-1 p-8 lg:p-16 flex flex-col justify-center;
+  }
+
+  .auth-right {
+    @apply flex-1 p-8 lg:p-16 flex items-center justify-center bg-card;
+    box-shadow: -10px 0 40px -10px hsl(215 25% 20% / 0.08);
+  }
+
+  /* Dashboard header */
+  .dashboard-header {
+    @apply sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border px-6 py-4;
+  }
+
+  /* Search bar */
+  .search-bar {
+    @apply flex items-center gap-3 px-4 py-3 bg-background border border-border rounded-xl focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all;
+  }
+
+  /* Time slot button */
+  .time-slot {
+    @apply px-4 py-2 rounded-lg border border-border text-sm font-medium transition-all;
+  }
+
+  .time-slot-available {
+    @apply time-slot bg-background hover:bg-accent hover:border-primary hover:text-primary cursor-pointer;
+  }
+
+  .time-slot-selected {
+    @apply time-slot bg-primary text-primary-foreground border-primary;
+  }
+
+  .time-slot-unavailable {
+    @apply time-slot bg-muted text-muted-foreground cursor-not-allowed;
+  }
+
+  /* AI button style */
+  .ai-button {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-primary text-primary font-medium transition-all hover:bg-primary hover:text-primary-foreground;
+  }
+
+  /* Unavailable button */
+  .btn-unavailable {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-warning text-warning-foreground font-medium cursor-not-allowed;
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
