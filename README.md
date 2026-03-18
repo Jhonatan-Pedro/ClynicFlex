@@ -6,14 +6,14 @@
 
 ##  Acesse a Aplicação
 
-**Deploy:** [https://seu-link-aqui.com](https://clincflex.onrender.com)
+**Deploy:** [https://clincflex.onrender.com](https://clincflex.onrender.com)
 
 
 ---
 
 ## 📸 Preview do Projeto
 
-### 🌐 Landing Page
+### 🌐 Site
 
 <p align="center">
   <img src="docs/imagens/hero.png" alt="Site - Seção 1" width="900"/>
@@ -179,9 +179,9 @@ Projeto desenvolvido como conslusão de curso na instituição **Senac — Desen
 
 | Nome | GitHub |
 |---|---|
-| Jhonatan Pedro | [@jhonatan](https://github.com/Jhonatan-Pedro) |
-| Guilherme Oliveira | [@guilherme](https://github.com/dripzinnnnakak) |
-| Pedro Paulo | [@pedropaulo](https://github.com/SkinlessIowa) |
+| Jhonatan Pedro | [@Jhonatan-Pedro](https://github.com/Jhonatan-Pedro) |
+| Guilherme Oliveira | [@dripzinnnnakak](https://github.com/dripzinnnnakak) |
+| Pedro Paulo | [@SkinlessIowa](https://github.com/SkinlessIowa) |
 
 ---
 
